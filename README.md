@@ -49,6 +49,14 @@ Tänk på:
 - Kundteman hör inte hemma i det här repot, utan i kundens eget projekt.
 - Sidan kräver att WordPress får skriva till `wp-content/themes`. På sajter med `DISALLOW_FILE_MODS` visas en varning, och då installeras `cotheme-child.zip` från Releases för hand. Ändra `Theme Name` och `Text Domain` i `style.css` och döp om mappen **innan** temat aktiveras.
 
+## Grunddesign för nya installationer
+
+En nyinstallerad sajt får en färdig header (sticky, med mobilmeny), en mörk footer i kolumner och en välkomstsida som startsida. Allt följer färgerna och typsnitten i Customizern. En Themer-header eller Themer-footer ersätter dem som vanligt.
+
+- **Bara nya installationer.** Sajter som körde CoTheme före uppdateringen behåller den enkla reservheadern och reservfootern. Valet sparas i alternativet `cotheme_default_design` (`modern` eller `classic`) när temat aktiveras eller uppdateras, och följer med vid byte till ett kundtema.
+- **Välkomstsidan** visas så länge ingen statisk startsida är vald under *Inställningar → Läsning*. Inloggade administratörer ser dessutom en kom igång-ruta. En sajt som vill ha inläggen på startsidan stänger av välkomstsidan i child-temat med `add_filter('cotheme_show_welcome_page', '__return_false');`.
+- **Testa på en befintlig sajt:** `wp option update cotheme_default_design modern` (och `classic` för att gå tillbaka).
+
 ## Uppdateringar
 
 Från version 1.3.0 kollar temat själv efter nya releases här på GitHub, ungefär två gånger per dygn. När en ny version finns visas **Uppdatering finns** under *Utseende → Teman* och *Adminpanel → Uppdateringar*, och man uppdaterar med ett klick. Child-temat och inställningarna i Customizern påverkas inte.

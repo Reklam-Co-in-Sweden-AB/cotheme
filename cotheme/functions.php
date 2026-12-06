@@ -21,6 +21,7 @@ require_once COTHEME_DIR . '/inc/performance.php';
 require_once COTHEME_DIR . '/inc/page-layout.php';
 require_once COTHEME_DIR . '/inc/updater.php';
 require_once COTHEME_DIR . '/inc/child-theme-creator.php';
+require_once COTHEME_DIR . '/inc/default-design.php';
 
 
 // ==========================================================================
@@ -714,6 +715,11 @@ add_action('wp_enqueue_scripts', function () {
  * Standard-header (fallback om ingen Themer-layout finns)
  */
 function cotheme_render_default_header(): void {
+	// Nya installationer får den nya headern, se inc/default-design.php.
+	if (cotheme_uses_modern_design()) {
+		cotheme_render_modern_header();
+		return;
+	}
 	?>
 	<header class="cotheme-header">
 		<div class="cotheme-container cotheme-header-inner">
@@ -745,6 +751,11 @@ function cotheme_render_default_header(): void {
  * Standard-footer (fallback om ingen Themer-layout finns)
  */
 function cotheme_render_default_footer(): void {
+	// Nya installationer får den nya footern, se inc/default-design.php.
+	if (cotheme_uses_modern_design()) {
+		cotheme_render_modern_footer();
+		return;
+	}
 	?>
 	<footer class="cotheme-footer">
 		<div class="cotheme-container cotheme-footer-inner">

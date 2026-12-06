@@ -1,0 +1,662 @@
+/**
+ * CoTheme: grunddesign för nya installationer
+ *
+ * Header, footer och välkomstsida. Laddas bara på sajter med den nya
+ * grunddesignen (se inc/default-design.php) och bara när reservheadern,
+ * reservfootern eller välkomstsidan faktiskt visas.
+ *
+ * Alla färger och typsnitt kommer från Customizerns variabler, så designen
+ * följer kundens profil utan egna färgvärden.
+ */
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.cotheme-header--modern {
+  position: sticky;
+  top: var(--wp-admin--admin-bar--height, 0px);
+  z-index: 100;
+  background-color: var(--cotheme-bg, #fff);
+  border-bottom: 1px solid var(--cotheme-border, #ddd);
+  transition: box-shadow 0.25s ease;
+}
+
+/* Under 600 px rullar WordPress adminfält bort med sidan */
+@media (max-width: 600px) {
+  .cotheme-header--modern {
+    top: 0;
+  }
+}
+
+.cotheme-header--modern.is-scrolled {
+  box-shadow: 0 6px 24px -12px color-mix(in srgb, var(--cotheme-text, #333) 35%, transparent);
+}
+
+.cotheme-header--modern .cotheme-header-inner {
+  gap: 2rem;
+  min-height: 80px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Textloggan: sajtens namn i rubriktypsnittet */
+.cotheme-brand {
+  font-family: var(--cotheme-font-heading, inherit);
+  font-weight: var(--cotheme-font-heading-weight, 700);
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--cotheme-heading, var(--cotheme-text, #333));
+}
+
+.cotheme-brand:hover {
+  color: var(--cotheme-primary, #0066cc);
+}
+
+.cotheme-header--modern .custom-logo {
+  width: auto;
+  max-height: 48px;
+}
+
+/* Huvudmenyn */
+.cotheme-header--modern .cotheme-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cotheme-header--modern .cotheme-nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+}
+
+.cotheme-header--modern .cotheme-nav li {
+  position: relative;
+}
+
+.cotheme-header--modern .cotheme-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cotheme-text, #333);
+}
+
+/* Understrykning som glider in vid hover och på aktuell sida */
+.cotheme-header--modern .cotheme-nav > ul > li > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  background-color: var(--cotheme-primary, #0066cc);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cotheme-header--modern .cotheme-nav > ul > li > a:hover::after,
+.cotheme-header--modern .cotheme-nav > ul > li > a:focus-visible::after,
+.cotheme-header--modern .cotheme-nav > ul > .current-menu-item > a::after,
+.cotheme-header--modern .cotheme-nav > ul > .current_page_item > a::after,
+.cotheme-header--modern .cotheme-nav > ul > .current-menu-ancestor > a::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cotheme-header--modern .cotheme-nav a:hover,
+.cotheme-header--modern .cotheme-nav .current-menu-item > a,
+.cotheme-header--modern .cotheme-nav .current_page_item > a {
+  color: var(--cotheme-heading, var(--cotheme-text, #333));
+}
+
+/* Undermenyer: rullgardin vid hover och tangentbordsfokus */
+.cotheme-header--modern .cotheme-nav .sub-menu {
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  min-width: 14rem;
+  padding: 0.5rem 0;
+  background-color: var(--cotheme-bg, #fff);
+  border: 1px solid var(--cotheme-border, #ddd);
+  border-radius: 6px;
+  box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--cotheme-text, #333) 40%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.cotheme-header--modern .cotheme-nav .sub-menu .sub-menu {
+  top: -0.5rem;
+  left: 100%;
+}
+
+.cotheme-header--modern .cotheme-nav li:hover > .sub-menu,
+.cotheme-header--modern .cotheme-nav li:focus-within > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.cotheme-header--modern .cotheme-nav .sub-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+.cotheme-header--modern .cotheme-nav .menu-item-has-children > a {
+  padding-right: 1rem;
+}
+
+.cotheme-header--modern .cotheme-nav .menu-item-has-children > a::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.cotheme-header--modern .cotheme-nav .sub-menu .menu-item-has-children > a::before {
+  right: 1rem;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Menyknappen. Nollställer temats generella knappstil. */
+.cotheme-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cotheme-heading, var(--cotheme-text, #333));
+  background: none;
+  border-radius: 0;
+}
+
+.cotheme-menu-toggle:hover,
+.cotheme-menu-toggle:focus-visible {
+  background: none;
+  color: var(--cotheme-primary, #0066cc);
+}
+
+.cotheme-menu-toggle-lines,
+.cotheme-menu-toggle-lines::before {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform 0.25s ease, margin 0.25s ease;
+}
+
+.cotheme-menu-toggle-lines::before {
+  content: "";
+  margin-top: 6px;
+}
+
+.cotheme-menu-toggle-lines {
+  margin-top: -6px;
+}
+
+.cotheme-header--modern.is-open .cotheme-menu-toggle-lines {
+  margin-top: 0;
+  transform: rotate(45deg);
+}
+
+.cotheme-header--modern.is-open .cotheme-menu-toggle-lines::before {
+  margin-top: 0;
+  transform: rotate(-90deg);
+}
+
+@media (max-width: 900px) {
+  .cotheme-header--modern .cotheme-header-inner {
+    flex-wrap: wrap;
+    min-height: 68px;
+  }
+
+  .cotheme-header--modern.is-enhanced .cotheme-menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Utan JavaScript: menyn ligger öppen under loggan */
+  .cotheme-header--modern .cotheme-nav {
+    flex-basis: 100%;
+  }
+
+  .cotheme-header--modern.is-enhanced .cotheme-nav {
+    display: none;
+  }
+
+  .cotheme-header--modern.is-enhanced.is-open .cotheme-nav {
+    display: block;
+    padding-bottom: 1.5rem;
+  }
+
+  .cotheme-header--modern .cotheme-nav > ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .cotheme-header--modern .cotheme-nav > ul > li {
+    border-top: 1px solid var(--cotheme-border, #ddd);
+  }
+
+  .cotheme-header--modern .cotheme-nav > ul > li > a {
+    display: block;
+    padding: 0.875rem 0;
+    font-family: var(--cotheme-font-heading, inherit);
+    font-weight: var(--cotheme-font-heading-weight, 700);
+    font-size: 1.25rem;
+    color: var(--cotheme-heading, var(--cotheme-text, #333));
+  }
+
+  .cotheme-header--modern .cotheme-nav > ul > li > a::after,
+  .cotheme-header--modern .cotheme-nav .menu-item-has-children > a::before {
+    display: none;
+  }
+
+  /* Undermenyer visas indragna i stället för som rullgardin */
+  .cotheme-header--modern .cotheme-nav .sub-menu,
+  .cotheme-header--modern .cotheme-nav .sub-menu .sub-menu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0.75rem 1rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .cotheme-header--modern .cotheme-nav .sub-menu a {
+    padding: 0.375rem 0;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   Färgerna är brödtextens och bakgrundens, ombytta. Kontrasten blir då
+   densamma som för brödtexten på resten av sidan.
+   ========================================================================== */
+
+.cotheme-footer--modern {
+  --cotheme-footer-fg: var(--cotheme-bg, #fff);
+  --cotheme-footer-bg: var(--cotheme-text, #333);
+  --cotheme-footer-muted: color-mix(in srgb, var(--cotheme-footer-fg) 78%, var(--cotheme-footer-bg));
+  --cotheme-footer-line: color-mix(in srgb, var(--cotheme-footer-fg) 18%, transparent);
+
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem;
+  color: var(--cotheme-footer-fg);
+  background-color: var(--cotheme-footer-bg);
+}
+
+.cotheme-footer--modern a {
+  color: var(--cotheme-footer-fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.cotheme-footer--modern a:hover,
+.cotheme-footer--modern a:focus-visible {
+  color: var(--cotheme-footer-fg);
+  text-decoration-color: currentColor;
+}
+
+.cotheme-footer--modern a:focus-visible {
+  outline-color: var(--cotheme-footer-fg);
+}
+
+.cotheme-footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+}
+
+.cotheme-footer-col {
+  flex: 1 1 12rem;
+}
+
+.cotheme-footer-col--brand {
+  flex: 2 1 18rem;
+  max-width: 32rem;
+}
+
+.cotheme-footer--modern .cotheme-footer-brand {
+  font-family: var(--cotheme-font-heading, inherit);
+  font-weight: var(--cotheme-font-heading-weight, 700);
+  font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cotheme-footer-tagline {
+  margin: 1rem 0 0;
+  color: var(--cotheme-footer-muted);
+}
+
+/* Kolumnrubriker, även widgetrubriker */
+.cotheme-footer--modern .cotheme-footer-heading,
+.cotheme-footer--modern .cotheme-footer-widget-title {
+  margin-bottom: 1.25rem;
+  font-family: var(--cotheme-font-body, inherit);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cotheme-footer-muted);
+}
+
+.cotheme-footer--modern .cotheme-footer-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cotheme-footer--modern .cotheme-footer-menu li + li {
+  margin-top: 0.625rem;
+}
+
+.cotheme-footer--modern .cotheme-footer-widgets {
+  margin-bottom: 0;
+}
+
+.cotheme-footer--modern .cotheme-footer-widget + .cotheme-footer-widget {
+  margin-top: 2rem;
+}
+
+.cotheme-footer--modern :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--cotheme-footer-fg);
+}
+
+.cotheme-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cotheme-footer-line);
+  font-size: 0.875rem;
+  color: var(--cotheme-footer-muted);
+}
+
+.cotheme-footer--modern .cotheme-footer-copy,
+.cotheme-footer-legal {
+  margin: 0;
+  color: inherit;
+}
+
+/* ==========================================================================
+   Delade detaljer
+   ========================================================================== */
+
+/* Liten etikett ovanför rubriker */
+.cotheme-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cotheme-text-light, #666);
+}
+
+.cotheme-eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background-color: var(--cotheme-primary, #0066cc);
+}
+
+/* Sekundär knapp med kontur */
+.cotheme-btn--ghost {
+  color: var(--cotheme-heading, var(--cotheme-text, #333));
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.cotheme-btn--ghost:hover,
+.cotheme-btn--ghost:focus-visible {
+  color: var(--cotheme-bg, #fff);
+  background-color: var(--cotheme-heading, var(--cotheme-text, #333));
+}
+
+/* ==========================================================================
+   Välkomstsida
+   ========================================================================== */
+
+.cotheme-welcome {
+  overflow-x: clip;
+}
+
+/* Kom igång-rutan mellan hero och exempelinnehåll, bara för inloggade */
+.cotheme-welcome-setup {
+  padding: 2rem 0;
+  background-color: color-mix(in srgb, var(--cotheme-primary, #0066cc) 6%, var(--cotheme-bg, #fff));
+  border-top: 1px solid color-mix(in srgb, var(--cotheme-primary, #0066cc) 20%, var(--cotheme-bg, #fff));
+  border-bottom: 1px solid color-mix(in srgb, var(--cotheme-primary, #0066cc) 20%, var(--cotheme-bg, #fff));
+}
+
+.cotheme-welcome-setup-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cotheme-welcome-setup-head h2 {
+  font-size: 1.125rem;
+}
+
+.cotheme-welcome-setup-head p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--cotheme-text-light, #666);
+}
+
+.cotheme-welcome-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cotheme-step;
+}
+
+.cotheme-welcome-steps li {
+  counter-increment: cotheme-step;
+}
+
+.cotheme-welcome-steps a {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.125rem 1.125rem;
+  color: var(--cotheme-text, #333);
+  background-color: var(--cotheme-bg, #fff);
+  border: 1px solid var(--cotheme-border, #ddd);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cotheme-welcome-steps a:hover {
+  color: var(--cotheme-text, #333);
+  border-color: var(--cotheme-primary, #0066cc);
+  transform: translateY(-2px);
+}
+
+.cotheme-welcome-steps strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--cotheme-heading, var(--cotheme-text, #333));
+}
+
+.cotheme-welcome-steps strong::before {
+  content: counter(cotheme-step) ". ";
+  color: var(--cotheme-primary, #0066cc);
+}
+
+.cotheme-welcome-steps span {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--cotheme-text-light, #666);
+}
+
+/* Hero */
+.cotheme-welcome-hero {
+  position: relative;
+  padding: clamp(5rem, 12vw, 10rem) 0 clamp(4rem, 9vw, 7.5rem);
+  isolation: isolate;
+}
+
+/* Mjuka färgmoln i primär- och sekundärfärgen */
+.cotheme-welcome-hero-glow {
+  position: absolute;
+  inset: -20% -10% 0 30%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 70% 35%, color-mix(in srgb, var(--cotheme-primary, #0066cc) 22%, transparent), transparent),
+    radial-gradient(closest-side at 40% 75%, color-mix(in srgb, var(--cotheme-secondary, #ff6600) 16%, transparent), transparent);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.cotheme-welcome-title {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 1.25rem + 6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.cotheme-welcome-lead {
+  max-width: 38rem;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--cotheme-text-light, #666);
+}
+
+.cotheme-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.cotheme-welcome-actions .cotheme-btn {
+  padding: 1em 1.75em;
+}
+
+/* a:hover i style.css väger tyngre än .cotheme-btn och skulle färga texten
+   som knappens bakgrund. */
+.cotheme-welcome-actions .cotheme-btn:not(.cotheme-btn--ghost):is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+.cotheme-welcome-actions .cotheme-btn--ghost {
+  color: var(--cotheme-heading, var(--cotheme-text, #333));
+}
+
+.cotheme-welcome-actions .cotheme-btn--ghost:is(:hover, :focus-visible) {
+  color: var(--cotheme-bg, #fff);
+}
+
+/* Sektioner */
+.cotheme-welcome-section {
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  border-top: 1px solid var(--cotheme-border, #ddd);
+}
+
+.cotheme-welcome-section-head {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.cotheme-welcome-section h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Kort med nummer */
+.cotheme-welcome-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 3rem);
+}
+
+.cotheme-welcome-card {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--cotheme-heading, var(--cotheme-text, #333));
+}
+
+.cotheme-welcome-card-number {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: var(--cotheme-font-heading, inherit);
+  font-weight: var(--cotheme-font-heading-weight, 700);
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  color: var(--cotheme-primary, #0066cc);
+}
+
+.cotheme-welcome-card h3 {
+  margin-bottom: 0.75rem;
+  font-size: var(--cotheme-h4-size, 22px);
+}
+
+.cotheme-welcome-card p {
+  margin: 0;
+  color: var(--cotheme-text-light, #666);
+}
+
+/* Text och citat sida vid sida */
+.cotheme-welcome-split-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: center;
+  gap: 2rem clamp(2rem, 8vw, 7rem);
+}
+
+.cotheme-welcome-split h2 {
+  margin-bottom: 1.25rem;
+}
+
+.cotheme-welcome-split p:last-child {
+  margin-bottom: 0;
+}
+
+.cotheme-welcome-split blockquote {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.35;
+}
+
+.cotheme-welcome-split blockquote::before {
+  font-size: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cotheme-header--modern,
+  .cotheme-header--modern *,
+  .cotheme-welcome-steps a {
+    transition: none !important;
+  }
+}
